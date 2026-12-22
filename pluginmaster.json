@@ -27,9 +27,9 @@
     "IconUrl": "https://raw.githubusercontent.com/Miraibii/AnoMech/main/images/icon.png",
     "Punchline": "AnoMech mechanics simulator with an unofficial Splatoon compatibility fix.",
     "AcceptsFeedback": true,
-    "DownloadLinkInstall": "https://raw.githubusercontent.com/Miraibii/AnoMech/main/dist/latest.zip",
-    "DownloadLinkUpdate": "https://raw.githubusercontent.com/Miraibii/AnoMech/main/dist/latest.zip",
-    "DownloadLinkTesting": "https://raw.githubusercontent.com/Miraibii/AnoMech/main/dist/latest.zip",
+    "DownloadLinkInstall": "https://github.com/Miraibii/AnoMech/releases/download/v0.5.3.0-splatoon-fix/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/Miraibii/AnoMech/releases/download/v0.5.3.0-splatoon-fix/latest.zip",
+    "DownloadLinkTesting": "https://github.com/Miraibii/AnoMech/releases/download/v0.5.3.0-splatoon-fix/latest.zip",
     "Changelog": "Unofficial Splatoon compatibility fix: properly report simulated and inn territories to Dalamud. No scenario or bot AI changes. In-game verification pending.",
     "DownloadCount": 0,
     "LastUpdate": 1797953180
