@@ -1,0 +1,35 @@
+name: Build plugin package
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - name: Download Dalamud development assemblies
+        shell: pwsh
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP 'dalamud-latest.zip'
+          Invoke-WebRequest -Uri https://goatcorp.github.io/dalamud-distrib/latest.zip -OutFile $archive
+          Expand-Archive -LiteralPath $archive -DestinationPath "$env:APPDATA\XIVLauncher\addon\Hooks\dev" -Force
+      - name: Build AnoMech
+        run: dotnet build AnoMech/AnoMech.csproj -c Release
+      - name: Verify package exists
+        shell: pwsh
+        run: |
+          $package = 'AnoMech/bin/Release/AnoMech/latest.zip'
+          if (!(Test-Path -LiteralPath $package)) { throw "Release package not found: $package" }
+      - name: Upload plugin package
+        uses: actions/upload-artifact@v4
+        with:
+          name: AnoMech-Splatoon-Fix
+          path: AnoMech/bin/Release/AnoMech/latest.zip
+          if-no-files-found: error

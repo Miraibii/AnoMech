@@ -1,4 +1,4 @@
-# ![AnoMech](images/icon.png) AnoMech - Splatoon Compatibility Fork
+# ![AnoMech](images/icon.png) AnoMech — Splatoon Compatibility Fork
 
 > **Unofficial compatibility fork of [anomek/AnoMech](https://github.com/anomek/AnoMech)**
 >
@@ -20,7 +20,7 @@ No additional `ChangeTerritoryType.cs` workaround is required by this implementa
 
 ## Install this fork with Dalamud
 
-Add this custom plugin repository under `/xlsettings`  Experimental  Custom Plugin Repositories:
+Add this custom plugin repository under `/xlsettings` → Experimental → Custom Plugin Repositories:
 
 ```text
 https://raw.githubusercontent.com/Miraibii/AnoMech/main/pluginmaster.json

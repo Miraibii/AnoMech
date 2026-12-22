@@ -1,0 +1,37 @@
+[
+  {
+    "Author": "Anomek",
+    "Name": "AnoMech",
+    "InternalName": "AnoMech",
+    "AssemblyVersion": "0.5.3.0",
+    "MinimumDalamudVersion": "15.0.3.5",
+    "Description": "Unofficial fork of anomek/AnoMech with client-side territory synchronization for Splatoon. Practice raid mechanics in an inn. Original scenarios and bot AI are unchanged.",
+    "ApplicableVersion": "any",
+    "RepoUrl": "https://github.com/Miraibii/AnoMech",
+    "Tags": [
+      "top",
+      "umad",
+      "dmu",
+      "kefka",
+      "omega",
+      "protocol",
+      "ultimate",
+      "practice",
+      "simulator"
+    ],
+    "DalamudApiLevel": 15,
+    "LoadRequiredState": 0,
+    "LoadSync": false,
+    "CanUnloadAsync": false,
+    "LoadPriority": 0,
+    "IconUrl": "https://raw.githubusercontent.com/Miraibii/AnoMech/main/images/icon.png",
+    "Punchline": "AnoMech mechanics simulator with an unofficial Splatoon compatibility fix.",
+    "AcceptsFeedback": true,
+    "DownloadLinkInstall": "https://raw.githubusercontent.com/Miraibii/AnoMech/main/dist/latest.zip",
+    "DownloadLinkUpdate": "https://raw.githubusercontent.com/Miraibii/AnoMech/main/dist/latest.zip",
+    "DownloadLinkTesting": "https://raw.githubusercontent.com/Miraibii/AnoMech/main/dist/latest.zip",
+    "Changelog": "Unofficial Splatoon compatibility fix: properly report simulated and inn territories to Dalamud. No scenario or bot AI changes. In-game verification pending.",
+    "DownloadCount": 0,
+    "LastUpdate": 1797953180
+  }
+]
