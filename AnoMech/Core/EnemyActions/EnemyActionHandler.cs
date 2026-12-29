@@ -28,7 +28,7 @@ internal sealed class EnemyActionHandler(SimCharacter caster, SimCast cast, SimW
     // the caster stays put through that gap.
     public bool AwaitingRelease => releasing is not null;
 
-    public void Start(EnemyAction action, CastTarget at, byte animationVariation)
+    public void Start(EnemyAction action, CastTarget at, byte animationVariation, Action? onReleased = null)
     {
         if (caster.Dead) return;
         var handle = new EnemyActionCast();
@@ -74,6 +74,7 @@ internal sealed class EnemyActionHandler(SimCharacter caster, SimCast cast, SimW
             if (handle.IsCancelled) return;
             if (casting == handle) casting = null;
             Release(action, target, location, castTarget, animationVariation, delivery);
+            onReleased?.Invoke();
         });
     }
 

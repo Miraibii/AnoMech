@@ -2,9 +2,9 @@
 
 > **Unofficial compatibility fork of [anomek/AnoMech](https://github.com/anomek/AnoMech)**
 >
-> Based on AnoMech 0.5.3.0 (Dalamud API 15). This fork changes only the client-side
-> territory synchronization needed by Splatoon. All scenarios, role assignments,
-> bot movement, raid mechanics and networking remain as in the upstream source.
+> Based on AnoMech 0.5.3.0 (Dalamud API 15). This fork changes only client-side
+> territory synchronization and the order of the Kefka Says debuff events for Splatoon.
+> Role assignments, bot movement, mechanic resolutions and networking remain unchanged.
 > The original authors and contributors retain credit. This fork is not an official upstream release.
 
 ## Splatoon compatibility fix
@@ -13,10 +13,11 @@
 - Uses the territory property setter so territory-change subscribers, including Splatoon, receive the normal notification.
 - Restores the original inn territory on leaving a simulation; existing firewall and zone-guard checks remain intact.
 - Prevents synthetic territory notifications from changing AnoMech's own menu or real-zone bookkeeping.
+- In 0.5.3.1, sends the first two Kefka Says Grand Cross debuff waves after the matching ActionEffect so Splatoon can associate them with the correct truth/lie cast. Original debuff expiry times and NPC movement are preserved.
 
 No additional `ChangeTerritoryType.cs` workaround is required by this implementation. Disable that workaround before testing the fork.
 
-**Validation:** Release build completed with zero errors and zero warnings. A standalone regression check verified the scoped service unwrapping, territory entry/return, and both change notifications. Full in-game compatibility, including UMAD P4 Kefka Says, is not yet verified.
+**Validation:** A standalone regression check verified the scoped service unwrapping, territory entry/return, and both change notifications in 0.5.3.0. The 0.5.3.1 event ordering fix is based on the observed in-game event trace. Full in-game verification of the new fix remains pending.
 
 ## Install this fork with Dalamud
 
@@ -26,7 +27,7 @@ Add this custom plugin repository under `/xlsettings` → Experimental → Custo
 https://raw.githubusercontent.com/Miraibii/AnoMech/main/pluginmaster.json
 ```
 
-Disable or uninstall the upstream AnoMech before installing this fork. Both share the internal name `AnoMech` and version `0.5.3.0`; installing over another repository may not select the patched build.
+Disable or uninstall the upstream AnoMech before installing this fork. Both share the internal name `AnoMech`; installing over another repository may not select the patched build. The current fork version is `0.5.3.1`.
 
 ### Manual developer installation
 

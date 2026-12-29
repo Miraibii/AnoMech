@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.3.1 - Kefka Says Splatoon compatibility (2026-12-29)
+
+- Apply the two Grand Cross debuff waves after their corresponding ActionEffect, instead of ahead of it. Splatoon can now correlate truth/lie with the correct cast rather than the previous cast.
+- Attribute those displayed statuses to Neo Exdeath while keeping the same status identities and nominal expirations. Stack/spread, acceleration bomb and gaze assignments, bot AI and damage logic are unchanged.
+- Added a headless packet-order regression test with both truth/lie orderings. Full live validation is still required.
+
 ## 0.5.3.0 — unofficial Splatoon compatibility patch (2026-12-22)
 
 Based on the original AnoMech 0.5.3.0 source snapshot from https://github.com/anomek/AnoMech.

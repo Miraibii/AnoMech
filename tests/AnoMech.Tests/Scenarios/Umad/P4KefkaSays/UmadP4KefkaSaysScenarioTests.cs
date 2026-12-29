@@ -72,6 +72,34 @@ public class UmadP4KefkaSaysScenarioTests
                 tweak?.Invoke(o);
             });
 
+    [TestCase(true, ExdeathCast2Mode.Fake)]
+    [TestCase(false, ExdeathCast2Mode.Real)]
+    public void GrandCrossDebuffsFollowActionEffect(bool firstReal, ExdeathCast2Mode second)
+    {
+        var path = Path.Combine(TestContext.CurrentContext.WorkDirectory, $"grand-cross-{firstReal}-{second}.csv");
+        var run = ScenarioRun.Execute(typeof(UmadP4KefkaSaysScenario), 0, 0, new ScenarioRunOptions
+        {
+            StopAt = 39f,
+            TimelinePath = path,
+            Overrides = value =>
+            {
+                var o = (UmadP4KefkaSaysStateOverrides)value;
+                Pin(o);
+                o.ExdeathCast1Real = firstReal;
+                o.ExdeathCast2 = second;
+            },
+        });
+        Assert.That(run.Passed, Is.True);
+        var rows = File.ReadLines(path).Skip(1).Select(line => line.Split(',', 6)).ToArray();
+        var relevant = rows.Where(row => row.Length == 6 &&
+            (row[1] == "ability" && row[4] == ActionId.GrandCross.ToString() ||
+             row[1] == "status_gain" && row[4] is "5543" or "5544" or "5545" or "5546")).ToArray();
+        Assert.That(relevant.Length, Is.EqualTo(22));
+        Assert.That(relevant[0][1], Is.EqualTo("ability"));
+        Assert.That(relevant[11][1], Is.EqualTo("ability"));
+        Assert.That(relevant.Skip(1).Take(10).Concat(relevant.Skip(12)).All(row => row[1] == "status_gain"), Is.True);
+    }
+
     // (4,4) is in the SE cone and between the Thunder bands.
     [TestCase(15.72f, ActionId.BlizzardIIIBlowout_Real)]
     [TestCase(30.64f, ActionId.BlizzardIIIBlowout_FakeAnim)]

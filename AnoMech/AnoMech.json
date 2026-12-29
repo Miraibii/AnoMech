@@ -3,7 +3,7 @@
   "Name": "AnoMech",
   "MinimumDalamudVersion": "15.0.3.5",
   "Punchline": "AnoMech mechanics simulator with an unofficial Splatoon compatibility fix.",
-  "Description": "Unofficial fork of anomek/AnoMech with client-side territory synchronization for Splatoon. Practice raid mechanics in an inn. Original scenarios and bot AI are unchanged.",
+  "Description": "Unofficial fork of anomek/AnoMech with territory synchronization and Kefka Says debuff event ordering for Splatoon. Original role assignments and bot AI are unchanged.",
   "RepoUrl": "https://github.com/Miraibii/AnoMech",
   "IconUrl": "https://raw.githubusercontent.com/Miraibii/AnoMech/main/images/icon.png",
   "Tags": [

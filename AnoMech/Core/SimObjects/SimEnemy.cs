@@ -341,8 +341,8 @@ public sealed class SimEnemy : SimNpc
 
     // An action with effects (area, damage, statuses, ...) or configuration beyond the sheet's; a
     // purely visual one needs no EnemyAction, use Cast(actionId).
-    public void Cast(EnemyAction action, CastTarget target = default, byte animationVariation = 0) =>
-        actions.Start(action, target, animationVariation);
+    public void Cast(EnemyAction action, CastTarget target = default, byte animationVariation = 0, Action? onReleased = null) =>
+        actions.Start(action, target, animationVariation, onReleased);
 
     // The BNpcName row its pooled helpers and its battle talk are shown under: that of the form it is in
     // (a Transfiguration status's Transformation row), else its spawn NameId. A form an ActionEffect

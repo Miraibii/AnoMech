@@ -90,24 +90,25 @@ public sealed class UmadP4KefkaSaysScenario : IMultiplayerReplayable
         world.Events.Add(119.94f, () => PlayKefkaLine(0x21));
     }
 
-    private void Run_OtherDebuffs()
+    // The client must receive Grand Cross's ActionEffect before its status gains. Consumers
+    // such as Splatoon associate the debuffs with the last cast's truth/lie marker.
+    private void ApplyGrandCrossDebuffs(bool first, SimEnemy caster)
     {
         ushort[] debuffs = [StatusId.AccelerationBomb, StatusId.AccelerationBomb, StatusId.ForkedLightning, StatusId.CompressedWater];
-        
-        float d = state.Wave1First ? 51f : 76f;
-        float[] durationw1 = [51f, 76f, d, d];
-        world.Events.Add(20.36f, () => state.Wave1.ForEach((i, c) => c.AddStatus(debuffs[i%4], durationw1[i%4])));
-        world.Events.Add(20.36f, () => state.Wave1.Get(0)?.AddStatus(StatusId.CursedShriek, 60f));
-        world.Events.Add(20.36f, () => state.Wave1.Get(4)?.AddStatus(StatusId.CursedShriek, 60f));
-        
+        var nominalTime = first ? 20.36f : 35.28f;
+        var delay = MathF.Max(0f, world.Events.Elapsed - nominalTime);
+        var wave = first ? state.Wave1 : state.Wave2;
+        var d = first ? (state.Wave1First ? 51f : 76f) : (state.Wave1First ? 61f : 36f);
+        float[] durations = first ? [51f, 76f, d, d] : [61f, 36f, d, d];
+        wave.ForEach((i, c) => c.AddStatus(debuffs[i % 4], MathF.Max(0.001f, durations[i % 4] - delay)).ShownAsFrom(caster));
+        var gazeDuration = MathF.Max(0.001f, (first ? 60f : 69f) - delay);
+        wave.Get(0)?.AddStatus(StatusId.CursedShriek, gazeDuration).ShownAsFrom(caster);
+        wave.Get(4)?.AddStatus(StatusId.CursedShriek, gazeDuration).ShownAsFrom(caster);
+    }
+
+    private void Run_OtherDebuffs()
+    {
         world.Events.Add(27.28f, () => party.ForEachActive(c => c.AddStatus(state.ChaosMysteries[0].Cast.Status, state.ChaosMysteries[0].Cast.DurationFirst)));
-        
-        d = state.Wave1First ? 61f : 36f;
-        float[] durationw2 = [61f, 36f, d, d];
-        world.Events.Add(35.28f, () => state.Wave2.ForEach((i, c) => c.AddStatus(debuffs[i%4], durationw2[i%4])));
-        world.Events.Add(35.28f, () => state.Wave2.Get(0)?.AddStatus(StatusId.CursedShriek, 69f));
-        world.Events.Add(35.28f, () => state.Wave2.Get(4)?.AddStatus(StatusId.CursedShriek, 69f));
-        
         world.Events.Add(40.99f, () => party.ForEachActive(c => c.AddStatus(state.ChaosMysteries[1].Cast.Status, state.ChaosMysteries[1].Cast.DurationSecond)));
         
         ushort[] debuffsw3 = [StatusId.BeyondDeath, StatusId.AllaganField];
@@ -125,7 +126,7 @@ public sealed class UmadP4KefkaSaysScenario : IMultiplayerReplayable
         // player's bomb is from whichever wave tagged their role at an AccelerationBomb slot
         // (debuffs[0]/[1]); Wave2 (35.28) re-stamps over Wave1 (20.36), so Wave2 wins. Each bomb's
         // lie is its source wave's truth (Wave1 -> Wave1True, Wave2 -> Wave2True). Times mirror
-        // Run_OtherDebuffs (apply + duration).
+        // ApplyGrandCrossDebuffs (nominal apply + duration).
         int w1 = Array.IndexOf(state.Wave1.List, party.PlayerRole) % 4;
         int w2 = Array.IndexOf(state.Wave2.List, party.PlayerRole) % 4;
 
@@ -234,10 +235,18 @@ public sealed class UmadP4KefkaSaysScenario : IMultiplayerReplayable
         world.Events.Add(6.46f, () => neoExdeath?.PlayActionTimeline(TimelineId.NeoExdeathShow));
         
         world.Events.Add(11.28f, () => neoExdeath?.AddStatus(StatusId.KefkaLiesVfx, statusParam: state.Wave1TrueVal));
-        world.Events.Add(11.37f, () => neoExdeath?.Cast(UmadActions.GrandCross));
+        world.Events.Add(11.37f, () =>
+        {
+            if (neoExdeath is { } caster)
+                caster.Cast(UmadActions.GrandCross, onReleased: () => ApplyGrandCrossDebuffs(true, caster));
+        });
         world.Events.Add(21.82f, () => neoExdeath?.RemoveStatus(StatusId.KefkaLiesVfx));
         world.Events.Add(26.21f, () => neoExdeath?.AddStatus(StatusId.KefkaLiesVfx, statusParam: state.Wave2TrueVal));
-        world.Events.Add(26.30f, () => neoExdeath?.Cast(UmadActions.GrandCross));
+        world.Events.Add(26.30f, () =>
+        {
+            if (neoExdeath is { } caster)
+                caster.Cast(UmadActions.GrandCross, onReleased: () => ApplyGrandCrossDebuffs(false, caster));
+        });
         world.Events.Add(36.81f, () => neoExdeath?.RemoveStatus(StatusId.KefkaLiesVfx));
         world.Events.Add(41.17f, () => neoExdeath?.AddStatus(StatusId.KefkaLiesVfx, statusParam: state.Wave3TrueVal));
         world.Events.Add(41.26f, () => neoExdeath?.Cast(UmadActions.GrandCross));
