@@ -3,9 +3,9 @@
     "Author": "Anomek",
     "Name": "AnoMech",
     "InternalName": "AnoMech",
-    "AssemblyVersion": "0.5.3.0",
+    "AssemblyVersion": "0.5.3.1",
     "MinimumDalamudVersion": "15.0.3.5",
-    "Description": "Unofficial fork of anomek/AnoMech with client-side territory synchronization for Splatoon. Practice raid mechanics in an inn. Original scenarios and bot AI are unchanged.",
+    "Description": "Unofficial fork of anomek/AnoMech with territory synchronization and Kefka Says debuff event ordering for Splatoon. Original role assignments and bot AI are unchanged.",
     "ApplicableVersion": "any",
     "RepoUrl": "https://github.com/Miraibii/AnoMech",
     "Tags": [
@@ -27,11 +27,11 @@
     "IconUrl": "https://raw.githubusercontent.com/Miraibii/AnoMech/main/images/icon.png",
     "Punchline": "AnoMech mechanics simulator with an unofficial Splatoon compatibility fix.",
     "AcceptsFeedback": true,
-    "DownloadLinkInstall": "https://github.com/Miraibii/AnoMech/releases/download/v0.5.3.0-splatoon-fix/latest.zip",
-    "DownloadLinkUpdate": "https://github.com/Miraibii/AnoMech/releases/download/v0.5.3.0-splatoon-fix/latest.zip",
-    "DownloadLinkTesting": "https://github.com/Miraibii/AnoMech/releases/download/v0.5.3.0-splatoon-fix/latest.zip",
-    "Changelog": "Unofficial Splatoon compatibility fix: properly report simulated and inn territories to Dalamud. No scenario or bot AI changes. In-game verification pending.",
+    "DownloadLinkInstall": "https://github.com/Miraibii/AnoMech/releases/download/v0.5.3.1-splatoon-fix/latest.zip",
+    "DownloadLinkUpdate": "https://github.com/Miraibii/AnoMech/releases/download/v0.5.3.1-splatoon-fix/latest.zip",
+    "DownloadLinkTesting": "https://github.com/Miraibii/AnoMech/releases/download/v0.5.3.1-splatoon-fix/latest.zip",
+    "Changelog": "Kefka Says: deliver Grand Cross ActionEffect before its debuffs, preserving debuff expiry, role assignments and bot AI. Fixes the observed Splatoon truth/lie event-order race. Live verification pending.",
     "DownloadCount": 0,
-    "LastUpdate": 1797953180
+    "LastUpdate": 1798545180
   }
 ]
